@@ -17,6 +17,12 @@ const valCidr = document.getElementById("badge-cidr");
 
 // Crear una función que lee, calcula y actualiza la pantalla.
 function actualizar() {
+    // Si esta vacio que no salgan errores ni nada.
+    if (ipInput.value.trim() === "") {
+        errorMsg.style.display = "none";
+        resultados.style.display = "none";
+        return;
+    }
     const datos = parseInput(ipInput.value);
 
     // Condicional por si aun el valor introducido no es valido.
@@ -54,5 +60,3 @@ function actualizar() {
 // Para que cada vez que se escriba una tecla se actualice.
 ipInput.addEventListener("input", actualizar);
 
-// Que se actualize una vez abierta la página.
-actualizar();
