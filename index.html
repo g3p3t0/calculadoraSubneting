@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Subnetting</title>
+</head>
+<body>
+
+  <main class="container">
+    <!-- Cabecera -->
+    <header>
+      <h1>Calculadora de Subnetting</h1>
+      <p>Introduce una dirección IP con notación CIDR para calcular todos los detalles de la subred en tiempo real.</p>
+    </header>
+
+    <!-- Caja de entrada principal -->
+    <section class="input-section">
+      <input type="text" id="ip-input" value="10.10.10.0/24" placeholder="Ej: 10.10.10.0/24">
+    </section>
+
+    <!-- Las 3 píldoras de estado -->
+    <section class="badges">
+      <span id="badge-clase">Clase A</span>
+      <span id="badge-tipo">Red privada</span>
+      <span id="badge-cidr">/24</span>
+    </section>
+
+    <!-- Cuadrícula con las 7 tarjetas de resultados -->
+    <section class="cards-grid">
+      <div class="card">
+        <span class="card-label">DIRECCIÓN DE RED</span>
+        <span class="card-value" id="val-red">10.10.10.0</span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">BROADCAST</span>
+        <span class="card-value" id="val-broadcast">10.10.10.255</span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">MÁSCARA DE SUBRED</span>
+        <span class="card-value" id="val-mascara">255.255.255.0</span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">WILDCARD MASK</span>
+        <span class="card-value" id="val-wildcard">0.0.0.255</span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">PRIMER HOST</span>
+        <span class="card-value" id="val-primer-host">10.0.0.1</span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">ÚLTIMO HOST</span>
+        <span class="card-value" id="val-ultimo-host">10.0.0.1</span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">HOSTS UTILIZABLES</span>
+        <span class="card-value" id="val-hosts">10.0.0.1</span>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Primero cargamos tu motor matemático y después el controlador de pantalla -->
+  <script src="js/network.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
