@@ -127,34 +127,66 @@ function calculateSubnet(ip, cidr) {
 
 // Crear la función para el filtro de la entrada.
 function parseInput(texto) {
-    // Eliminar los espacios sobrantes (trim()) y separar la ip de la cidr cortando por la "/" (split("/")).
-    const partes = texto.trim().split("/");
+    // Eliminar los espacios sobrantes (trim()).
+    const limpio = texto.trim()
 
-    // Condicional, si hay > o < de 2 partes devuelve null.
-    if (partes.length !== 2) {
-        return null;
+    // Si el usuario escribe una /.
+    if (limpio.includes("/")) {
+        // Creación de la constante partes, que separa la consulta por la "/".
+        const partes = limpio.split("/");
+        // Si no hay 2 partes devolver el error/info.
+        if (partes.length !== 2) {
+            return { error: "Formato: IP/CIDR o IP máscara" };
+        }
+    
+        // Constantes de las diferentes partes
+        const ip = partes[0];
+        const cidrTexto = partes[1];
+        // Pasar el cidrTexto a número.
+        const cidr = Number(cidrTexto);
+
+        // Comprovar si la ip es valida.
+        if (!isValidIp(ip)) {
+            return { error: "Dirección IP no válida" };
+        }
+
+        // Si no hay texto, cidr no es un número o cidr es < 0 o > 32, devolver error.
+        if (cidrTexto === "" || isNaN(cidr) || cidr < 0 || cidr > 32) {
+            return { error: "CIDR debe estar entre 0 y 32" };
+        }
+
+        return { ip: ip, cidr: cidr };
+
     }
 
-    // Definir constante ip cuando partes es la número 0.
-    const ip = partes[0];
+    // Si el usuario escribe un " ".
+     if (limpio.includes(" ")) {
+        // Creación de la constante partes, que separa la consulta por " ".
+        const partes = limpio.split(/\s+/);
+        // Si no hay 2 partes devolver el error/info.
+        if (partes.length !== 2) {
+            return { error: "Formato: IP/CIDR o IP máscara" };
+        }
 
-    // Definir constante cidr entrada como texto que es la pares 1 y pasada a número.
-    const cidrTexto = partes[1];
-    const cidr = Number(cidrTexto);
+        // Constantes de las diferentes partes
+        const ip = partes[0];
+        const mascaraTexto = partes[1];
 
-    // Comprovar si la ip es válida.
-    if (!isValidIp(ip)) {
-        return null;
-    }
+        // Comprovar si la ip es valida.
+        if (!isValidIp(ip)) {
+            return { error: "Dirección IP no válida" };
+        }
 
-    // Devuelve null si no hay nada en cidrTexto, si cidr no es un número, si cidr < 0 o si cidr > 32
-    if (cidrTexto === "" || isNaN(cidr) || cidr < 0 || cidr > 32) {
-        return null;
-    }
+        // Constante cidr con la máscara que introduce el usuario pasado por la función maskToCidr().
+        const cidr = maskToCidr(mascaraTexto)
+        
+         if (cidr === null) {
+            return { error: "Máscara de subred no válida" };
+        }
+        return { ip: ip, cidr: cidr };
+     }
 
-    // Devolver la ip i el cidr por separado.
-    return { ip: ip, cidr: cidr}
-
+     return { error: "Formato: IP/CIDR o IP máscara" };
 }
 
 // Crear funcion para acabar de tener toda la info que quiero de la IP.
@@ -197,3 +229,30 @@ function getIpInfo(ip) {
     return { clase: clase, tipo: tipo }
 
 }
+
+// Crear una función para poder también introducir el formato "IP mascara" y convertir la máscara decimal a cidr.
+function maskToCidr(mask) {
+    // Comprovar que es una mascara valida con isValidIp(mask)
+    if (!isValidIp(mask)) {
+        return null;
+    }
+
+    // Pasar la mascara a un binario de 32 bits.
+    const binario = ipToInt(mask).toString(2).padStart(32, "0");
+
+    // No puede haver un 0 antes de un 1.
+    if (binario.includes("01")) {
+        return null;
+    }
+
+    // Encontrar el primer 0.
+    const primerCero = binario.indexOf("0");
+
+    // Si no hay ceros devuelve 32
+    if (primerCero === -1) {
+        mask = 32;
+        return mask;
+    }
+    return primerCero;
+} 
+

@@ -1,4 +1,7 @@
 // Constantes que localizan las etiquetas en el HTML.
+const errorMsg = document.getElementById("error-msg");
+const resultados = document.getElementById("resultados");
+
 const ipInput = document.getElementById("ip-input");
 const valRed = document.getElementById("val-red");
 const valBroadcast = document.getElementById("val-broadcast");
@@ -17,20 +20,15 @@ function actualizar() {
     const datos = parseInput(ipInput.value);
 
     // Condicional por si aun el valor introducido no es valido.
-    if (!datos) {
-        valRed.textContent = "-";
-        valBroadcast.textContent = "-";
-        valMascara.textContent = "-";
-        valWildcard.textContent = "-";
-        valPrimerHost.textContent = "-";
-        valUltimoHost.textContent = "-";
-        valHosts.textContent = "-";
-
-        valClase.textContent = "-";
-        valTipo.textContent = "-";
-        valCidr.textContent = "-";
+    if (datos.error) {
+        errorMsg.textContent = datos.error;
+        errorMsg.style.display = "block";
+        resultados.style.display = "none";
         return;
     }
+
+    errorMsg.style.display = "none";
+    resultados.style.display = "block";
 
     // Si es valido, calculamos con el network.js.
     const subred = calculateSubnet(datos.ip, datos.cidr)
