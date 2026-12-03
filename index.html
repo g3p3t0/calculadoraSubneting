@@ -18,7 +18,16 @@
 
         <!-- Caja de entrada principal -->
         <section class="input-section">
-            <input type="text" id="ip-input" placeholder="Ej: '10.10.10.0/24' o '10.10.10.0 255.255.255.0'">
+            <input 
+            type="text"
+            id="ip-input"
+            inputmode="decimal"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Ej: '10.10.10.0/24'"
+            >
+            <p class="input-hint">Formato: IP/CIDR (ej: 10.10.10.0/24) o IP máscara (ej: 192.168.1.0 255.255.255.0)</p>
         </section>
 
         <p id="error-msg"></p>

@@ -117,4 +117,25 @@ header p {
 /* Hacer que la tarjeta de los Hosts ocupe dos espacios de la columna. */
 .card:last-child{
     grid-column: 1/-1;
-} 
+}
+
+/* Ajustes para que se vea bien en móvil. */
+@media (max-width: 600px) {
+    body {
+        padding: 24px 16px;
+    }
+    #ip-input {
+        font-size: 1.65rem;
+        padding: 14px;
+    }
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.input-hint {
+  color: #71717a;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 10px;
+}
